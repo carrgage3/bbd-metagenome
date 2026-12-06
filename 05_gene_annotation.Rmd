@@ -25,10 +25,6 @@ bash chunk. R chunks run from the top of the repository.
 ```{steps: gene_annotation}
 # Gene Annotation ####
 
-# 1. Change directory to [prokka] folder
-```{bash}
-cd ~/bbd-metagenome/prokka
-
 # 2. Choose a bin to get a rough idea of how prokka operates
 ```{bash}
 cat ../checkm/bbd_topbins.txt

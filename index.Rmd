@@ -29,6 +29,36 @@ fix any errors there.
 If you add a step file, add a heading and a child chunk for it below.
 -->
 
+# Report
+```{r}
+# ---Background--- #
+
+ 
+# The black band disease (BBD) is a disease that affects hard corals, the indicator of this disease being a black band that makes it way aross corals, killing living tissue. Typically, they contain toxic sulfides that break down coral tissue.
+
+# The majority of organisms that make up BBD are bacterial. Many of these organisms create the harmful sulfides and low oxygen conditions that cause the breakdown of coral tissue.
+ 
+# An improved meta genome assembly can provide insights as to which taxonomic groups are responsible for sulfide production, helping to identify the most harmful organisms within the BBD mat. Additionally, some of these bacteria use photosynthetic reactions to obtain nutrients, and could possibly compete / steal the energy from zooxanthellae within corals that utilize photosynthetic reactions to generate energy.  A meta genome analysis is also useful due to many of the bacterial genomes being fragmented, or not complete. A meta genome assembly can help to bridge those gaps and gather more clear results.
+
+
+# ---Results--- #
+
+# My metagenome assembly of black band disease resulted in minimal genes being found for PWY-101 and PWY-5360, both of which were assigned an EC number. PWY-101 is the gene the encodes for photosynthetic light reactions, while PWY-5360 encodes for tetrathionate reductions. This reduction process leads to sulfides being produced in BBD.
+
+# Four bacteria were found to contain one gene from the provided pathway, with minpath identifying two bacteria that kept this pathway. These were metabat.10 and metabat.30, which both contained minpath 1. However, only metabat.30 contained an entire pathway, with 04/04 families being present. Additionally, only one bin was found to contain a pathway for PWY-5360, and the evidence for this bin is not very strong due to the >fam-found< value being 1-out-of-3 and the >minpath< value being 0, meaning other pathways would better explain this gene.
+
+# The organisms that make up the components of this assembly come from Lachnospirales, Cyanobacteriales and Campylobacterales, with Campylobacterales being the only bin to contain the PWY-5360 pathway. 
+
+
+# ---Discussion--- #
+
+# Both Cyanobacteriales and Campylobacterales were both mentioned in Sato et al., with Cyanobacteriales having the most gene expression for photosynthetic reactions. Additionally, Campylobacterales was mentioned to have the highest expression of sulfide reduction genes. Both of these findings in Sato et al. line up with what was found during this metagenome analysis. In terms of completeness and contamination, Cyanobacteriales, specifically Roseofilum reptotaenium, had a completeness of 98.22 and a contamination of 0.67. Campylobacteriales, specifically had a completeness of 100 and a contamination of 0.2.
+
+# The bin that contains most of the genes required for photosynthesis is metabat.10, with 04/04 famlies for the gene being found within from the analysis. The bin being most likely to produce sulfate reduction is metabat.70, with it being the only one to contain PWY-5360. However, due to only 01/03 famlies being found during the analysis, it is likely that it does not actually produce reduction reactions.
+
+```
+
+## Processing Log
 # Assembly
 
 ```{r, child = "01_assembly.Rmd"}

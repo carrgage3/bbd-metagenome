@@ -25,10 +25,6 @@ bash chunk. R chunks run from the top of the repository.
 ```{steps: taxonomy}
 # Taxonomy ####
 
-# 1. Change directory to [gtdbtk] folder
-```{bash}
-cd ~/bbd-metagenome/gtdbtk
-
 # 2. Setup a "while loop"
 ```{bash}
 while read bin;do echo $bin;done < ../checkm/bbd_topbins.txt

@@ -24,10 +24,6 @@ bash chunk. R chunks run from the top of the repository.
 ```{steps: bin_quality}
 # Bin Quality ####
 
-# 1. Move to [checkm] file directory
-```{bash}
-cd ~/bbd-metagenome/checkm
-
 # 2. Find the longest contig within the bins using the following command:
 ```{bash}
 cat ../flye/bbd/assembly.fasta | bioawk -c fastx '{print length($seq),$name}' | sort -n
@@ -41,10 +37,6 @@ cp ../metabat/bins_bbd/*.fa bins_bbd/
 ```
 
 ```{steps: bin_selection}
-
-# 1. Change directory to [checkm] (again)
-```{bash}
-cd ~/bbd-metagenome/checkm
 
 # 2. View results from [checkm_results_bbd.txt] using <head>, <cat>, <more> or <less>
 ```{bash}

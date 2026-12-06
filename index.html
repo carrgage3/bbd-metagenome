@@ -1494,6 +1494,36 @@ fix any errors there.
 
 If you add a step file, add a heading and a child chunk for it below.
 -->
+<div id="report" class="section level1">
+<h1>Report</h1>
+<pre class="r"><code># ---Background--- #
+
+ 
+# The black band disease (BBD) is a disease that affects hard corals, the indicator of this disease being a black band that makes it way aross corals, killing living tissue. Typically, they contain toxic sulfides that break down coral tissue.
+
+# The majority of organisms that make up BBD are bacterial. Many of these organisms create the harmful sulfides and low oxygen conditions that cause the breakdown of coral tissue.
+ 
+# An improved meta genome assembly can provide insights as to which taxonomic groups are responsible for sulfide production, helping to identify the most harmful organisms within the BBD mat. Additionally, some of these bacteria use photosynthetic reactions to obtain nutrients, and could possibly compete / steal the energy from zooxanthellae within corals that utilize photosynthetic reactions to generate energy.  A meta genome analysis is also useful due to many of the bacterial genomes being fragmented, or not complete. A meta genome assembly can help to bridge those gaps and gather more clear results.
+
+
+# ---Results--- #
+
+# My metagenome assembly of black band disease resulted in minimal genes being found for PWY-101 and PWY-5360, both of which were assigned an EC number. PWY-101 is the gene the encodes for photosynthetic light reactions, while PWY-5360 encodes for tetrathionate reductions. This reduction process leads to sulfides being produced in BBD.
+
+# Four bacteria were found to contain one gene from the provided pathway, with minpath identifying two bacteria that kept this pathway. These were metabat.10 and metabat.30, which both contained minpath 1. However, only metabat.30 contained an entire pathway, with 04/04 families being present. Additionally, only one bin was found to contain a pathway for PWY-5360, and the evidence for this bin is not very strong due to the &gt;fam-found&lt; value being 1-out-of-3 and the &gt;minpath&lt; value being 0, meaning other pathways would better explain this gene.
+
+# The organisms that make up the components of this assembly come from Lachnospirales, Cyanobacteriales and Campylobacterales, with Campylobacterales being the only bin to contain the PWY-5360 pathway. 
+
+
+# ---Discussion--- #
+
+# Both Cyanobacteriales and Campylobacterales were both mentioned in Sato et al., with Cyanobacteriales having the most gene expression for photosynthetic reactions. Additionally, Campylobacterales was mentioned to have the highest expression of sulfide reduction genes. Both of these findings in Sato et al. line up with what was found during this metagenome analysis. In terms of completeness and contamination, Cyanobacteriales, specifically Roseofilum reptotaenium, had a completeness of 98.22 and a contamination of 0.67. Campylobacteriales, specifically had a completeness of 100 and a contamination of 0.2.
+
+# The bin that contains most of the genes required for photosynthesis is metabat.10, with 04/04 famlies for the gene being found within from the analysis. The bin being most likely to produce sulfate reduction is metabat.70, with it being the only one to contain PWY-5360. However, due to only 01/03 famlies being found during the analysis, it is likely that it does not actually produce reduction reactions.</code></pre>
+<div id="processing-log" class="section level2">
+<h2>Processing Log</h2>
+</div>
+</div>
 <div id="assembly" class="section level1">
 <h1>Assembly</h1>
 <!--
@@ -1501,10 +1531,6 @@ Explain what this step does and why, and copy each command you ran into a
 bash chunk. R chunks run from the top of the repository.
 -->
 <p>```{steps: assembly} # Assembly ####</p>
-</div>
-<div id="change-directory-to-flye-and-setup-a-symbolic-link-to-bbd-read-data" class="section level1">
-<h1>1. Change directory to flye and setup a symbolic link to bbd read
-data</h1>
 <pre class="bash"><code>cd ~/bbd-metagenome/flye
 ln -s /pvol/data/metagenome_assembly/bbd_0.1.fastq.gz
 
@@ -1554,11 +1580,9 @@ bash chunk. R chunks run from the top of the repository.
 -->
 <p>```{steps: bin_quality} # Bin Quality ####</p>
 </div>
-<div id="move-to-checkm-file-directory" class="section level1">
-<h1>1. Move to [checkm] file directory</h1>
-<pre class="bash"><code>cd ~/bbd-metagenome/checkm
-
-# 2. Find the longest contig within the bins using the following command:</code></pre>
+<div id="find-the-longest-contig-within-the-bins-using-the-following-command" class="section level1">
+<h1>2. Find the longest contig within the bins using the following
+command:</h1>
 <pre class="bash"><code>cat ../flye/bbd/assembly.fasta | bioawk -c fastx &#39;{print length($seq),$name}&#39; | sort -n
 
 # 3. Replace the template code below (contig_XX) with the longest contig number:</code></pre>
@@ -1567,12 +1591,9 @@ cp ../metabat/bins_bbd/*.fa bins_bbd/
 
 # 4. Run a slurm script for checkm in a text file &lt;run_checkm_bbd.sh&gt;</code></pre>
 <p>```{steps: bin_selection}</p>
-</div>
-<div id="change-directory-to-checkm-again" class="section level1">
-<h1>1. Change directory to [checkm] (again)</h1>
-<pre class="bash"><code>cd ~/bbd-metagenome/checkm
-
-# 2. View results from [checkm_results_bbd.txt] using &lt;head&gt;, &lt;cat&gt;, &lt;more&gt; or &lt;less&gt;</code></pre>
+# 2. View results from [checkm_results_bbd.txt] using
+<head>
+<p>, <cat>, <more> or <less></p>
 <pre class="bash"><code>head checkm_results_bbd.txt
 head -n 20 checkm_results_bbd.txt
 
@@ -1596,11 +1617,8 @@ bash chunk. R chunks run from the top of the repository.
 -->
 <p>```{steps: taxonomy} # Taxonomy ####</p>
 </div>
-<div id="change-directory-to-gtdbtk-folder" class="section level1">
-<h1>1. Change directory to [gtdbtk] folder</h1>
-<pre class="bash"><code>cd ~/bbd-metagenome/gtdbtk
-
-# 2. Setup a &quot;while loop&quot;</code></pre>
+<div id="setup-a-while-loop" class="section level1">
+<h1>2. Setup a “while loop”</h1>
 <pre class="bash"><code>while read bin;do echo $bin;done &lt; ../checkm/bbd_topbins.txt
 
 # 3. Prepend the path to folder [../metabat/bins_bbd/]. Then, append file extenstion [.fa]</code></pre>
@@ -1629,11 +1647,8 @@ bash chunk. R chunks run from the top of the repository.
 -->
 <p>```{steps: gene_annotation} # Gene Annotation ####</p>
 </div>
-<div id="change-directory-to-prokka-folder" class="section level1">
-<h1>1. Change directory to [prokka] folder</h1>
-<pre class="bash"><code>cd ~/bbd-metagenome/prokka
-
-# 2. Choose a bin to get a rough idea of how prokka operates</code></pre>
+<div id="choose-a-bin-to-get-a-rough-idea-of-how-prokka-operates" class="section level1">
+<h1>2. Choose a bin to get a rough idea of how prokka operates</h1>
 <pre class="bash"><code>cat ../checkm/bbd_topbins.txt
 bin=metabat.XX
 prokka --cpus 2 --outdir $bin --prefix $bin  ../metabat/bins_bbd/${bin}.fa
@@ -1654,11 +1669,8 @@ bash chunk. R chunks run from the top of the repository.
 -->
 <p>```{steps: metabolic_pathways} # Metabolic Pathways ####</p>
 </div>
-<div id="change-directory-to-minpath-folder" class="section level1">
-<h1>1. Change directory to [minpath] folder</h1>
-<pre class="bash"><code>cd ~/bbd-metagenome/minpath
-
-# 2. Display the prokka.tsv file</code></pre>
+<div id="display-the-prokka.tsv-file" class="section level1">
+<h1>2. Display the prokka.tsv file</h1>
 <pre class="bash"><code># Display .tsv for a single bin
 head ../prokka/metabat.48/metabat.48.tsv
 # Only show gene ID (column 1) and EC number (column 5)
@@ -1712,7 +1724,7 @@ grep &#39;PWY-5360&#39; *.ec.report
 # metabat.10 and metabat.30 both contain minpath 1
 
 #### Question 4.2 ####
-## 1. How many bind contain the pathway PWY-5360?
+## 1. How many bin contain the pathway PWY-5360?
 # One bin contains PWY-5360
 ## 2. What order (in a taxonomic sense) do these bins belong to? Are they in the same family?
 # The taxonomic order of this bin is &gt;Campylobacterales&lt;

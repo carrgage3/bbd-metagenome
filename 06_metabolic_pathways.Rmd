@@ -25,10 +25,6 @@ bash chunk. R chunks run from the top of the repository.
 ```{steps: metabolic_pathways}
 # Metabolic Pathways ####
 
-# 1. Change directory to [minpath] folder
-```{bash}
-cd ~/bbd-metagenome/minpath
-
 # 2. Display the prokka.tsv file
 ```{bash}
 # Display .tsv for a single bin
@@ -89,7 +85,7 @@ grep 'PWY-5360' *.ec.report
 # metabat.10 and metabat.30 both contain minpath 1
 
 #### Question 4.2 ####
-## 1. How many bind contain the pathway PWY-5360?
+## 1. How many bin contain the pathway PWY-5360?
 # One bin contains PWY-5360
 ## 2. What order (in a taxonomic sense) do these bins belong to? Are they in the same family?
 # The taxonomic order of this bin is >Campylobacterales<
