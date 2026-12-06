@@ -22,9 +22,9 @@ Explain what this step does and why, and copy each command you ran into a
 bash chunk. R chunks run from the top of the repository.
 -->
 ```{steps: assembly}
+# Assembly ####
 
 # 1. Change directory to flye and setup a symbolic link to bbd read data
-
 ```{bash}
 cd ~/bbd-metagenome/flye
 ln -s /pvol/data/metagenome_assembly/bbd_0.1.fastq.gz

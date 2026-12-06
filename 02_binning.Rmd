@@ -22,6 +22,7 @@ Explain what this step does and why, and copy each command you ran into a
 bash chunk. R chunks run from the top of the repository.
 -->
 ```{steps: binning}
+# Binning ####
 
 # 1. <cd> to the [metabat] folder
 ```{bash}

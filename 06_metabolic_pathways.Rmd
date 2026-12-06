@@ -23,6 +23,8 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 ```{steps: metabolic_pathways}
+# Metabolic Pathways ####
+
 # 1. Change directory to [minpath] folder
 ```{bash}
 cd ~/bbd-metagenome/minpath

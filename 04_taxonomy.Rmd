@@ -23,6 +23,7 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 ```{steps: taxonomy}
+# Taxonomy ####
 
 # 1. Change directory to [gtdbtk] folder
 ```{bash}
