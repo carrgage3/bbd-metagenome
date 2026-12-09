@@ -4,8 +4,8 @@ username:
 account: rpubs
 server: rpubs.com
 hostUrl: rpubs.com
-appId: https://api.rpubs.com/api/v1/document/1481032/c6aace491a6a4da9b1cf324cf07208a1
+appId: https://api.rpubs.com/api/v1/document/1481039/7e016106dd2247fb9905c7e727d0ac7e
 appGuid:
-bundleId: https://api.rpubs.com/api/v1/document/1481032/c6aace491a6a4da9b1cf324cf07208a1
-url: http://rpubs.com/DFzE_Alert/1481032
+bundleId: https://api.rpubs.com/api/v1/document/1481039/7e016106dd2247fb9905c7e727d0ac7e
+url: http://rpubs.com/publish/claim/1481039/4cf663b85a3544aba6689862b10a571b
 version: 1
